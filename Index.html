@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بورتفوليو — بسام المطيري</title>
+<meta name="color-scheme" content="light dark">
+<!-- تحسين الاتصال بخوادم الخطوط -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- اخترنا خطين احترافيين: للعناوين "Cairo" وللنص "IBM Plex Sans Arabic" -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+<style>
+    /* IBM Plex Sans Arabic - نص */
+@font-face{
+  font-family: "IBMPlexArabic";
+  src: url("assets/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: "IBMPlexArabic";
+  src: url("assets/fonts/IBMPlexSansArabic-Medium.woff2") format("woff2");
+  font-weight: 500 600; /* تغطية أوزان 500-600 إن رغبت */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cairo - عناوين */
+@font-face{
+  font-family: "CairoLocal";
+  src: url("assets/fonts/Cairo-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face{
+  font-family: "CairoLocal";
+  src: url("assets/fonts/Cairo-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* تطبيق الأسر */
+body{
+  font-family: "IBMPlexArabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+}
+h1, h2, h3{
+  font-family: "CairoLocal", "IBMPlexArabic", system-ui, sans-serif;
+}
+
+/* ========== ألوان وهوية (خلفية أفتح) ========== */
+:root{
+  /* جعلنا الخلفية أفتح من قبل مع تباين مريح */
+  --bg:#0f264a;        /* كان: #0b1220 */
+  --surface:#182b49;   /* بطاقات وعناصر */
+  --text:#eaf1ff;
+  --muted:#b9c6e3;
+  --primary:#3b82f6;   /* أزرق */
+  --accent:#ef4a08ec;    /* برتقالي */
+  --border:#274167;    /* حدود أوضح على الخلفية الأفتح */
+  --container:1100px; --radius:14px; --shadow:0 12px 28px rgba(0,0,0,.25);
+}
+
+/* ========== تأسيس عام ========== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* خلفية ديناميكية بالألوان الأساسية للهوية */
+body{
+  margin:0; color:var(--text);
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", "Noto Sans", Tahoma, Arial, sans-serif;
+  line-height:1.7;
+  background: var(--bg); /* لون أساس كقاعدة */
+  overflow-x:hidden;     /* احتراز عند تحريك التوهّجات الكبيرة */
+}
+
+
+/* طبقة الخلفية المتحركة */
+.bg-dynamic{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  /* تدرّج خفيف ثابت أسفل الطبقات المتحركة */
+  background:
+    radial-gradient(1200px 1200px at 85% 15%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 60%),
+    radial-gradient(900px 900px   at 15% 85%, color-mix(in oklab, var(--accent) 18%,  transparent), transparent 60%),
+    linear-gradient(var(--bg), color-mix(in oklab, var(--bg) 92%, white 8%));
+  filter: saturate(105%);
+}
+
+/* فقاعتان ضبابيتان تتحركان ببطء لتعطي إحساس ديناميكي */
+.bg-dynamic::before,
+.bg-dynamic::after{
+  content:"";
+  position:absolute; border-radius:50%;
+  width:60vmax; height:60vmax;
+  filter: blur(60px);
+  opacity:.55;
+  animation: floatA 16s ease-in-out infinite alternate;
+}
+
+/* الفقاعة الأولى (أزرق أساسي ممزوج) */
+.bg-dynamic::before{
+  top:-12%; right:-10%;
+  background:
+    radial-gradient(circle at 30% 30%,
+      color-mix(in oklab, var(--primary) 65%, white 10%) 0%,
+      color-mix(in oklab, var(--primary) 25%, transparent) 40%,
+      transparent 70%);
+}
+
+/* الفقاعة الثانية (برتقالي الهوية) */
+.bg-dynamic::after{
+  bottom:-15%; left:-12%;
+  background:
+    radial-gradient(circle at 70% 70%,
+      color-mix(in oklab, var(--accent) 65%, white 8%) 0%,
+      color-mix(in oklab, var(--accent) 22%, transparent) 45%,
+      transparent 72%);
+  animation: floatB 20s ease-in-out infinite alternate;
+}
+
+/* حركات بسيطة جداً */
+@keyframes floatA{
+  0%   { transform: translate(0,0) scale(1);}
+  100% { transform: translate(-5%, 6%) scale(1.08);}
+}
+@keyframes floatB{
+  0%   { transform: translate(0,0) scale(1);}
+  100% { transform: translate(6%, -5%) scale(1.07);}
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .bg-dynamic::before, .bg-dynamic::after{ animation:none }
+}
+
+h1,h2,h3{margin:0 0 .6rem; line-height:1.2}
+h1{font-size:clamp(2rem,3.2vw,3rem)}
+h2{font-size:clamp(1.4rem,2.2vw,2rem)}
+h3{font-size:1.05rem}
+p{margin:0 0 1rem; color:var(--muted)}
+a{color:inherit; text-decoration:none}
+.container{max-width:var(--container); margin-inline:auto; padding-inline:1rem}
+.section{padding:clamp(2rem,4vw,3rem) 0}
+.section-title{
+  border-inline-start:.4rem solid var(--accent);
+  padding-inline-start:.6rem; margin-bottom:.8rem;
+}
+
+/* ========== ترويسة: شبكة 3 أعمدة لتوسيط النافبار ========== */
+.header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--bg) 70%, white 5%);
+  border-bottom:1px solid var(--border);
+}
+.header-grid{
+  display:grid; grid-template-columns: 1fr auto 1fr; align-items:center; gap:1rem; height:72px;
+}
+.brand{display:flex; align-items:center; gap:.6rem; font-weight:800; justify-self:start}
+.logo{
+  width:38px; height:38px; display:grid; place-items:center; border-radius:10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color:#0a0a0a;
+}
+.nav{justify-self:center}
+.nav-list{list-style:none; display:flex; gap:1rem; margin:0; padding:0}
+.nav-list a{padding:.55rem .85rem; border-radius:10px; border:1px solid transparent}
+.nav-list a:hover{background: color-mix(in oklab, var(--bg) 85%, var(--primary) 15%); border-color: color-mix(in oklab, var(--bg) 70%, var(--primary) 30%)}
+.social{justify-self:end; display:flex; gap:.5rem}
+.icon-btn{
+  width:36px; height:36px; display:grid; place-items:center; border-radius:10px;
+  border:1px solid var(--border); background:var(--surface); transition: transform .15s ease;
+}
+.icon-btn:hover{ transform: translateY(-2px) }
+.icon{ width:18px; height:18px; fill:var(--text); opacity:.9 }
+
+/* ========== الهيرو: صورة دائرية + تخطيط بسيط ========== */
+.hero{ padding:clamp(2.4rem,4vw,4rem) 0 }
+.hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; min-height:56vh }
+.hero-sub{ color:var(--muted) }
+.actions{ display:flex; gap:.7rem; margin:1rem 0 }
+.btn{
+  display:inline-block; padding:.85rem 1.1rem; border-radius:12px; font-weight:800;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color:#0b0b0b; box-shadow: var(--shadow); transition: transform .15s ease;
+}
+.btn:hover{ transform: translateY(-2px) }
+.btn.outline{ background: transparent; color: var(--text); border:1px solid color-mix(in oklab, var(--border) 70%, var(--primary) 30%) }
+/* أزرار عامة */
+.btn{
+  display:inline-block;
+  padding:.85rem 1.1rem;
+  border-radius:12px;
+  font-weight:800;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color:#0b0b0b;
+  box-shadow: var(--shadow);
+  /* أضفنا ترانزيشن على الخلفية واللون بجانب الحركة */
+  transition: transform .15s ease, background-color .2s ease, color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+/* عند المرور: يتحول لبرتقالي الهوية */
+.btn:hover{
+  background: var(--accent);       /* لون برتقالي صريح */
+  color: #0b0b0b;                  /* يظل النص داكن لقراءة أفضل */
+  transform: translateY(-2px);     /* ارتفاع بسيط كما هو */
+}
+
+/* زر الإطار */
+.btn.outline{
+  background: transparent;
+  color: var(--text);
+  border:1px solid color-mix(in oklab, var(--border) 70%, var(--primary) 30%);
+}
+
+/* زر الإطار عند المرور: امتلاء برتقالي */
+.btn.outline:hover{
+  background: var(--accent);
+  color: #0b0b0b;
+  border-color: var(--accent);
+}
+
+/* (اختياري) لمسة عند الضغط */
+.btn:active,
+.btn.outline:active{
+  transform: translateY(0);
+  filter: brightness(.98);
+}
+
+/* صورة دائرية */
+.hero-visual{ display:grid; place-items:center }
+.hero-img{
+  width:300px; height:300px; object-fit:cover; object-position:center;
+  border-radius:50%;
+  border:4px solid color-mix(in oklab, var(--bg) 70%, white 10%);
+  box-shadow: 0 0 0 3px var(--border);
+}
+
+/* ========== بطاقة عامة ========== */
+.card{
+  background: color-mix(in oklab, var(--surface) 85%, white 15%);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.card:hover{ transform: translateY(-4px) }
+.card{ transform-style: preserve-3d }
+
+.pad{ padding:1rem }
+
+/* ========== شريط مهارات سريع في الهيرو ========== */
+.skills-strip{ display:flex; gap:.5rem; margin:.9rem 0 1.1rem; overflow:auto; padding-bottom:.2rem }
+.skills-strip::-webkit-scrollbar{ height:6px }
+.skills-strip::-webkit-scrollbar-thumb{ background:rgba(255,255,255,.18); border-radius:999px }
+.chip{
+  padding:.35rem .6rem; border-radius:999px; white-space:nowrap;
+  border:1px solid var(--border); background: color-mix(in oklab, var(--surface) 70%, var(--primary) 30%); font-size:.9rem;
+}
+
+/* ========== المهارات: شبكة + مستوى نقاط ========== */
+.skills-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+.skill-card{ padding:1rem }
+.skill-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:.6rem }
+.level{ display:flex; gap:.25rem }
+.dot{ width:10px; height:10px; border-radius:50%; border:1px solid var(--border); background: color-mix(in oklab, var(--surface) 60%, black 40%) }
+.dot.on{ background: linear-gradient(135deg, var(--primary), var(--accent)); border-color:transparent }
+.skill-tags{ display:flex; flex-wrap:wrap; gap:.5rem }
+.tag{ padding:.35rem .6rem; border-radius:999px; border:1px solid var(--border); background: color-mix(in oklab, var(--surface) 70%, var(--primary) 30%); font-size:.9rem }
+
+/* ========== الشهادات: شبكة بسيطة ========== */
+.certs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem }
+.cert .head{ display:flex; justify-content:space-between; align-items:center }
+.badge{ padding:.3rem .6rem; border-radius:999px; font-size:.84rem; background: color-mix(in oklab, var(--surface) 70%, var(--accent) 30%); border:1px solid var(--border) }
+.cert .meta{ color:var(--muted); font-size:.92rem }
+
+/* ========== نموذج التواصل (تصميم احترافي) ========== */
+.form{
+  display:grid; gap:1rem;
+}
+.input, .textarea{
+  width:100%;
+  padding: .9rem 1rem;
+  border-radius:12px;
+  border:1px solid var(--border);
+  /* خلفية زجاجية قاتمة خفيفة ومتناسقة مع الهوية */
+  background: color-mix(in oklab, var(--surface) 70%, white 6%);
+  color:var(--text);
+  outline:none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+.input::placeholder, .textarea::placeholder{ color: color-mix(in oklab, var(--muted) 80%, white 20%) }
+.input:focus, .textarea:focus{
+  border-color: color-mix(in oklab, var(--primary) 70%, white 10%);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 30%, transparent);
+  background: color-mix(in oklab, var(--surface) 60%, white 10%);
+}
+.textarea{ min-height:150px; resize:vertical }
+
+/* ========== كشف عند التمرير (بسيط) ========== */
+.reveal{ opacity:0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease }
+.reveal.in{ opacity:1; transform:none }
+.reveal.in{opacity:1; transform:none}
+.reveal-up{opacity:0; transform:translateY(16px); transition:.5s}
+.reveal-left{opacity:0; transform:translateX(16px); transition:.5s}
+.reveal-zoom{opacity:0; transform:scale(.96); transition:.5s}
+.reveal-up.in,.reveal-left.in,.reveal-zoom.in{opacity:1; transform:none}
+
+
+/* ========== التذييل ========== */
+.footer{ border-top:1px solid var(--border); background: color-mix(in oklab, var(--bg) 90%, white 6%); color:var(--muted); padding:1rem 0 }
+.footer .wrap{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap }
+.footer .social{ display:flex; gap:.6rem }
+.footer .social a{ padding:.35rem .55rem; border-radius:10px; border:1px solid var(--border); background:var(--surface) }
+#scrollbar{
+  position:fixed; inset-inline:0; top:0; height:4px;
+  background:linear-gradient(90deg,var(--accent),var(--primary));
+  transform-origin:left; transform:scaleX(0); z-index:9999;
+  .header{ transition: box-shadow .2s ease }
+.header.scrolled{ box-shadow:0 8px 24px rgba(0,0,0,.22) }
+.nav-list a.active{
+  background: color-mix(in oklab, var(--primary) 20%, transparent);
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+}
+
+
+}
+.hero-img{ transition: box-shadow .45s ease, transform .45s ease }
+.hero-img:hover{
+  box-shadow:
+    0 0 0 4px color-mix(in oklab, var(--accent) 40%, transparent),
+    0 0 60px color-mix(in oklab, var(--primary) 25%, transparent);
+  transform: scale(1.02);
+}
+.nav-list a{ position:relative }
+.nav-list a::after{
+  content:""; position:absolute; inset-inline:auto 0; bottom:0; height:2px; width:0;
+  background: var(--accent); transition: width .2s ease;
+}
+.nav-list a:hover::after{ width:100% }
+.section + .section::before{
+  content:""; display:block; height:2px; margin:1rem 0 2rem;
+  background:linear-gradient(90deg,transparent,var(--primary),var(--accent),transparent);
+  opacity:.35;
+}
+:root[data-theme="light"]{
+  --bg:#f6f8ff; --surface:#ffffff; --text:#10223a; --muted:#51607a; --border:#dbe3f6;
+}
+/* زر إرسال إبداعي */
+.btn-send{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.9rem 1.6rem;
+  border:none;
+  border-radius:999px;       /* كبسولة */
+  font-weight:700;
+  font-size:1rem;
+  color:#fff;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition: all .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+/* الأيقونة */
+.btn-send .icon{
+  display:inline-block;
+  transition: transform .3s ease;
+}
+
+/* عند المرور */
+.btn-send:hover{
+  transform: translateY(-3px);
+  box-shadow:0 8px 25px rgba(0,0,0,.35);
+  background: linear-gradient(135deg,var(--accent),var(--primary)); /* عكس الألوان */
+}
+.btn-send:hover .icon{
+  transform: translateX(5px) rotate(-10deg); /* حركة الأيقونة */
+}
+
+/* عند الضغط */
+.btn-send:active{
+  transform: translateY(0);
+  box-shadow:0 4px 14px rgba(0,0,0,.2);
+}
+/* زر إرسال أساسي */
+.btn-send{
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.9rem 1.6rem;
+  border:none;
+  border-radius:999px;
+  font-weight:700;
+  font-size:1rem;
+  color:#fff;
+  background: linear-gradient(135deg,var(--primary),var(--accent));
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition: all .3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.btn-send .icon{ transition: transform .3s ease }
+
+/* عند المرور */
+.btn-send:hover{
+  transform: translateY(-3px);
+  box-shadow:0 8px 25px rgba(0,0,0,.35);
+  background: linear-gradient(135deg,var(--accent),var(--primary));
+}
+.btn-send:hover .icon{ transform: translateX(5px) rotate(-10deg) }
+
+/* عند الضغط */
+.btn-send:active{ transform: translateY(0); box-shadow:0 4px 14px rgba(0,0,0,.2) }
+
+/* حالة تحميل */
+.btn-send.loading{
+  pointer-events:none;
+  background: var(--border);
+}
+.btn-send.loading .label{ content:"جاري الإرسال..."; }
+.btn-send.loading .icon{ display:none }
+
+/* حالة نجاح */
+.btn-send.success{
+  background: linear-gradient(135deg,#22c55e,#16a34a); /* أخضر */
+  color:#fff;
+}
+.btn-send.success .icon{ display:none }
+
+/* زر قائمة الموبايل: مخفي على الديسكتوب */
+.menu-toggle{
+  display:none;
+  border:1px solid var(--border);
+  background: var(--surface);
+  width:38px; height:38px;
+  border-radius:10px;
+  color:var(--text);
+}
+/* ===== إصلاحات تخطيط الموبايل للهيدر ===== */
+@media (max-width:768px){
+  .header-grid{
+    grid-template-columns: auto 1fr auto; /* شعار | فراغ | زر القائمة */
+    height:60px;                           /* ارتفاع مريح للموبايل */
+    gap:.6rem;
+  }
+
+  /* الشعار على اليسار (في RTL هو بداية السطر) */
+  .brand{ order:1; align-items:center }
+
+  /* إخفاء أيقونات السوشيال على الموبايل (اختياري لتوفير مساحة) */
+  .social{ order:2; display:none }
+
+  /* زر القائمة إلى الجهة المقابلة */
+  .menu-toggle{
+    order:3;
+    justify-self:end;
+  }
+
+  /* اجعل عنصر <nav> يملأ السطر التالي بالكامل عند الفتح */
+  .nav{ order:4; grid-column:1 / -1; width:100% }
+
+  /* القائمة المنسدلة: ثابتة أسفل الهيدر وتغطي العرض كله */
+  .nav-list{
+    display:none;
+    position:fixed;
+    inset-inline:0;
+    top:60px; /* يطابق ارتفاع الهيدر على الموبايل */
+    width:100%;
+    z-index:60; /* فوق الخلفية والبطاقات */
+    background: color-mix(in oklab, var(--bg) 85%, white 8%);
+    border-bottom:1px solid var(--border);
+    padding:.8rem 1rem 1rem;
+    gap:.6rem;
+  }
+  .nav-list.open{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .nav-list li{ list-style:none }
+  .nav-list a{
+    display:block;
+    padding:.9rem 1rem;
+    border:1px solid var(--border);
+    border-radius:10px;
+  }
+
+  /* شبكات الأقسام */
+  .hero-grid{ grid-template-columns:1fr; gap:1.2rem }
+  .skills-wrap{ grid-template-columns:1fr }
+  .certs-grid{ grid-template-columns:1fr }
+}
+
+/* الصور تستجيب لحجم الشاشة */
+img{ max-width:100%; height:auto }
+
+/* التفاف الكلمات الطويلة (روابط البريد/لينكدإن مثلاً) */
+*{ word-wrap:break-word; overflow-wrap:break-word }
+
+
+
+</style>
+</head>
+<body>
+    <button id="themeToggle" class="btn outline" style="position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:1000">المظهر</button>
+
+    <div class="bg-dynamic" aria-hidden="true"></div>
+    <div id="scrollbar"></div>
+
+
+
+<header class="header">
+  <div class="container header-grid" aria-label="الترويسة">
+    <!-- شعار -->
+    <a class="brand" href="#home"><span class="logo">BSM</span><span>بسام المطيري</span></a>
+<!-- زر قائمة الموبايل -->
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+
+    <!-- روابط وسط -->
+    <nav class="nav" aria-label="التنقّل الرئيسي">
+      <ul class="nav-list">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">عنّي</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#certs">الشهادات</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </nav>
+
+    <!-- تواصل اجتماعي -->
+    <div class="social">
+      <a class="icon-btn" href="https://github.com/username" target="_blank" aria-label="GitHub">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.35-1.76-1.35-1.76-1.1-.75.08-.74.08-.74 1.22.09 1.86 1.26 1.86 1.26 1.08 1.85 2.83 1.32 3.52 1.01.11-.78.42-1.32.76-1.62-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/username" target="_blank" aria-label="LinkedIn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.82-2.2 3.75-2.2 4.01 0 4.75 2.64 4.75 6.08V24h-4v-7.1c0-1.69-.03-3.86-2.35-3.86-2.35 0-2.71 1.83-2.71 3.73V24h-4V8z"/></svg>
+      </a>
+      <a class="icon-btn" href="mailto:you@example.com" aria-label="Email">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v.4l10 6.25 10-6.25V6a2 2 0 0 0-2-2Zm2 5.36-10 6.25L0 9.36V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9.36Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== الهيرو ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <h1>مرحبًا، أنا <strong>بسام المطيري </strong> 👋</h1>
+        <p class="hero-sub">موظف و طالب جامعي </p>
+
+        <div class="actions">
+          <a class="btn" href="#skills">اطّلع على مهاراتي</a>
+          <a class="btn outline" href="#certs">شاهد شهاداتي</a>
+        </div>
+
+        <!-- شريط مهارات سريع -->
+        <div class="skills-strip" aria-label="أهم المهارات">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Git/GitHub</span>
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <!-- استبدل بالصورة المحلية -->
+        <!-- <img class="hero-img" src="assets/profile.webp" alt="صورة شخصية لاسمك الكامل" width="900" height="900" loading="lazy"> -->
+        <img class="hero-img" src="assets/Bassam.JPG" alt="صورة شخصية" width="900" height="900" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== نبذة ===== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="card pad reveal">
+        <h2 class="section-title">نبذة</h2>
+        <p>أنا بسام المطيري، موظف في الشركة السعودية للكهرباء في قسم التنسيق والمتابعة، وطالب تقنية معلومات مسار الأمن السيبراني في الجامعة السعودية الإلكترونية. لدي خبرة عملية في إدارة العقود، متابعة الفواتير والمشتريات، وتنسيق العمليات الإدارية، بالإضافة إلى شغفي في تطوير البرمجيات وبناء مشاريع تقنية وتجارية مبتكرة. أهدف لدمج خبرتي الإدارية مع مهاراتي التقنية لبناء حلول عملية تُحسّن بيئة العمل وتدعم التحول الرقمي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== المهارات ===== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">المهارات</h2>
+
+      <div class="skills-wrap">
+        <div class="card skill-card reveal">
+          <div class="skill-head">
+            <h3>واجهة أمامية</h3>
+            <div class="level" aria-label="المستوى 4 من 5">
+              <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span>
+            </div>
+          </div>
+          <p>أساسيات قوية واهتمام بالتفاصيل.</p>
+          <div class="skill-tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span><span class="tag">Accessibility</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="skill-head">
+            <h3>أدوات التطوير</h3>
+            <div class="level" aria-label="المستوى 3 من 5">
+              <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+          <p>بيئة عمل منظّمة وإدارة إصدارات.</p>
+          <div class="skill-tags">
+            <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span>
+            
+          </div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="skill-head">
+            <h3>أساسيات أخرى</h3>
+            <div class="level" aria-label="المستوى 3 من 5">
+              <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+          <p>تصوّر جيد للمفاهيم الأساسية.</p>
+          <div class="skill-tags">
+            <span class="tag">Linux</span><span class="tag">Python</span><span class="tag">SQL</span>
+            <span class="tag">Networking Basics</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal">
+          <div class="skill-head">
+            <h3>لاحقًا: إطار عمل</h3>
+            <div class="level" aria-label="المستوى 2 من 5">
+              <span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+          <p>الانتقال لِـ React/Next بعد ترسيخ الأساس.</p>
+          <div class="skill-tags">
+            <span class="tag">React (قريبًا)</span><span class="tag">Next.js (قريبًا)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الشهادات ===== -->
+  <section class="section" id="certs">
+    <div class="container">
+      <h2 class="section-title">الشهادات</h2>
+      <div class="certs-grid">
+        <article class="card cert pad reveal">
+          <div class="head">
+            <h3>شهادة أساسيات الويب</h3>
+            <span class="badge">2024</span>
+          </div>
+          <p class="meta">منصة Coursera / 2025</p>
+          <p>HTML/CSS/JS — مبادئ البناء الدلالي، التنسيق، والتفاعل.</p>
+          <p><a class="btn outline" href="#" target="_blank" rel="noopener">عرض الشهادة</a></p>
+        </article>
+
+        <article class="card cert pad reveal">
+          <div class="head">
+            <h3>Git & GitHub</h3>
+            <span class="badge">2025</span>
+          </div>
+          <p class="meta">الجهة: أكاديمية Y</p>
+          <p>إدارة الإصدارات، الفروع، طلبات الدمج، وأفضل الممارسات.</p>
+          <p><a class="btn outline" href="#" target="_blank" rel="noopener">عرض الشهادة</a></p>
+        </article>
+
+        <article class="card cert pad reveal">
+          <div class="head">
+            <h3>مبادئ الشبكات</h3>
+            <span class="badge">2023</span>
+          </div>
+          <p class="meta">الجهة: جهة Z</p>
+          <p>طبقات الشبكة، بروتوكولات أساسية، وأمن مبدئي.</p>
+          <p><a class="btn outline" href="#" target="_blank" rel="noopener">عرض الشهادة</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== تواصل ===== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">تواصل</h2>
+      <div class="card pad reveal">
+        <form id="contactForm" class="form" novalidate>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem">
+            <label>الاسم
+              <input class="input" name="name" placeholder="اسمك الكامل" required>
+            </label>
+            <label>البريد
+              <input class="input" name="email" type="email" placeholder="you@example.com" required>
+            </label>
+          </div>
+          <label>الرسالة
+            <textarea class="textarea" name="message" placeholder="كيف أستطيع مساعدتك؟" required></textarea>
+          </label>
+          <div style="display:flex; gap:.6rem; align-items:center">
+           <button class="btn-send" type="submit" id="sendBtn">
+  <span class="label">إرسال</span> <span class="icon">📨</span>
+</button>
+
+            <small id="formHint" style="color:var(--muted)">* إرسال تجريبي الآن.</small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container wrap">
+    <small>© <span id="year"></span> بسام المطيري-جميع الحقوق محفوظة</small>
+    <div class="social">
+      <a href="https://github.com/Bassam305/Bassam305" target="_blank">GitHub</a>
+      <a href="www.linkedin.com/in/bassam-almutairi-b14425240" target="_blank">LinkedIn</a>
+      <a href="bsmutiri@hotmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+    const rt = document.documentElement;
+const saved = localStorage.getItem('theme');
+if(saved) rt.setAttribute('data-theme', saved);
+document.getElementById('themeToggle')?.addEventListener('click', ()=>{
+  const next = rt.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  rt.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+
+    document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove', e=>{
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX - r.left)/r.width - .5;
+    const y=(e.clientY - r.top)/r.height - .5;
+    c.style.transform = `rotateY(${x*6}deg) rotateX(${ -y*6}deg)`;
+  });
+  c.addEventListener('mouseleave', ()=> c.style.transform = "");
+});
+
+    const ioVariants = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); ioVariants.unobserve(e.target); }
+  });
+},{threshold:.14});
+document.querySelectorAll('.reveal-up,.reveal-left,.reveal-zoom').forEach(el=>ioVariants.observe(el));
+
+    const navLinks = [...document.querySelectorAll('.nav-list a')];
+const sectionIds = navLinks.map(a => a.getAttribute('href')).filter(h=>h && h.startsWith('#'));
+
+const ioActive = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    const hash = '#' + e.target.id;
+    if(e.isIntersecting){
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
+    }
+  });
+},{ threshold:.6 });
+
+sectionIds.forEach(id => {
+  const el = document.querySelector(id);
+  if(el) ioActive.observe(el);
+});
+
+    addEventListener('scroll', ()=>{
+  document.querySelector('.header')?.classList.toggle('scrolled', scrollY > 10);
+});
+
+/* سنة الحقوق */
+document.getElementById('year').textContent = new Date().getFullYear();
+addEventListener('scroll', ()=>{
+  const p = scrollY / (document.body.scrollHeight - innerHeight);
+  const bar = document.getElementById('scrollbar');
+  if(bar) bar.style.transform = `scaleX(${Math.max(0, Math.min(1, p))})`;
+});
+
+
+/* إرسال تجريبي للنموذج */
+const form = document.getElementById('contactForm');
+form?.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
+  console.log('Form data:', data);
+  document.getElementById('formHint').textContent = '✔ تم الإرسال (محاكاة). سنربطه لاحقًا بخدمة بريد.';
+  form.reset();
+});
+
+/* كشف عند التمرير (بسيط) */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(ent=>{
+    if(ent.isIntersecting){ ent.target.classList.add('in'); io.unobserve(ent.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const sendBtn = document.getElementById('sendBtn');
+const sendLabel = sendBtn.querySelector('.label');
+
+form?.addEventListener('submit', (e)=>{
+  e.preventDefault();
+
+  // حالة تحميل
+  sendBtn.classList.add('loading');
+  sendLabel.textContent = "جاري الإرسال...";
+
+  // محاكاة إرسال (بعد 1.5 ثانية)
+  setTimeout(()=>{
+    // نجاح
+    sendBtn.classList.remove('loading');
+    sendBtn.classList.add('success');
+    sendLabel.textContent = "✔ تم الإرسال";
+
+    // رجوع للوضع الأصلي بعد 3 ثواني
+    setTimeout(()=>{
+      sendBtn.classList.remove('success');
+      sendLabel.textContent = "إرسال";
+    },3000);
+
+    // مسح البيانات
+    form.reset();
+  },1500);
+});
+/* فتح/إغلاق قائمة الموبايل */
+const menuBtn = document.getElementById('menuToggle');
+const navList = document.querySelector('.nav-list');
+
+menuBtn?.addEventListener('click', ()=>{
+  navList?.classList.toggle('open');
+});
+
+/* إغلاق القائمة بعد اختيار أي رابط */
+navList?.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click', ()=> navList.classList.remove('open'));
+});
+
+</script>
+</body>
+</html>
